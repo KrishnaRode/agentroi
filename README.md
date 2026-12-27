@@ -1,20 +1,48 @@
+<div align="center">
+
 # AgentROI
 
 ### Every agent decision should earn its cost.
 
-**Code first, less text.** AgentROI lets code do the exact work, sends a model only the text that could matter, and checks every answer. It then races an agent that uses the stronger model throughout, on the same task.
+Two AI agents work on the same data problem. One uses the larger model from start to finish.
+The other runs SQL and fixed rules first, and calls a model only for what they cannot settle.
+AgentROI measures the tokens, time and correctness of both.
 
-**The Sunday Builds. Free AI. Real Problems. Every Sunday.**
+**Everything runs on your machine through Ollama. No cloud API, no account and no API key.**
 
-![A recorded race: 2,982 tokens for the strong model alone, 671 for AgentROI, both correct](docs/workbench.jpg)
+[![Local AI](https://img.shields.io/badge/AI-100%25%20local%20(Ollama)-111111?style=flat-square)](#safety)
+[![Models](https://img.shields.io/badge/models-qwen3%3A4b%20%C2%B7%20qwen3%3A8b-555555?style=flat-square)](#configuration)
+[![Benchmark](https://img.shields.io/badge/benchmark-32%20held--out%20cases-111111?style=flat-square)](#results)
+[![Tests](https://img.shields.io/badge/tests-154%20backend%20%C2%B7%2017%20UI-555555?style=flat-square)](#tests)
+[![Stack](https://img.shields.io/badge/Next.js%20%C2%B7%20FastAPI%20%C2%B7%20DuckDB-111111?style=flat-square)](#project-layout)
+[![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](LICENSE)
 
-*One recorded run of one demo case, labelled REPLAY in the app. It is not a benchmark result.*
+*The Sunday Builds. Free AI. Real Problems. Every Sunday.*
+
+</div>
+
+---
+
+<div align="center">
+<img src="docs/screenshots/race.jpg" alt="A recorded race: 2,982 tokens for the strong model alone, 671 for AgentROI, both correct" width="100%">
+<p><em>One recorded run of one demo case, labelled REPLAY in the app. It is not a benchmark result.</em></p>
+</div>
+
+---
+
+## At a glance
+
+Over 32 held-out synthetic cases, AgentROI solved 27 and the strong-model-only agent solved 20. AgentROI used 12.5 seconds of model time per correct answer against 90.9, and 809 tokens against 5,638. Most of that difference came from doing exact work in code and sending the model less text. Using a smaller model contributed little. The accuracy lead is not statistically conclusive, and [Results](#results) explains why.
+
+This repository is a working reference example, not a framework. You can run it, change the models, repeat the benchmark and adapt the code. Using it on your own data means changing the SQL checks, the list of causes and the rules.
 
 ## Quick start
 
 You need [Ollama](https://ollama.com/download), Node.js 20 or newer, and Python 3.11 or newer or [uv](https://docs.astral.sh/uv/).
 
 ```bash
+git clone https://github.com/KrishnaRode/agentroi.git
+cd agentroi
 ./run.sh
 ```
 
@@ -25,6 +53,13 @@ No Node.js, or a smaller machine? Use the command line only:
 ```bash
 ./run.sh cli demo --scenario ambiguous
 ```
+
+## A look around
+
+| Every step can be opened | The benchmark is in the app |
+|---|---|
+| <img src="docs/screenshots/trace.jpg" alt="The trace with the small model step open, showing the route, the rule behind it and token counts reported by Ollama"> | <img src="docs/screenshots/benchmark.jpg" alt="Benchmark table comparing five policies over 32 held-out cases"> |
+| *The rule that chose the model, what the model was given, and what Ollama reported.* | *Five setups on the same cases, including the ones that did worse.* |
 
 ## The problem
 
@@ -80,6 +115,15 @@ What this does and does not show:
 
 Failures, hypotheses and method: [benchmark notes](docs/benchmark-notes.md). Raw records: [main run](benchmarks/reports/holdout/report.md), [follow-up](benchmarks/reports/holdout-trimmed/report.md).
 
+## What running code first offers
+
+- **Lower cost.** SQL or an event code settled 11 of the 32 cases without a model.
+- **Repeatable answers.** Cases settled by code give the same answer each time.
+- **Traceable answers.** Each cause points to a query result, a rule or a cited log line.
+- **Less data in prompts.** The model receives only the lines related to the gap.
+
+The approach has a price. Someone has to write and maintain the rules, and they help only when part of the problem can be computed exactly.
+
 ## Reproduce it
 
 ```bash
@@ -107,6 +151,27 @@ AGENTROI_SMALL_MODEL=qwen3:1.7b ./run.sh
 
 Other models need their own calibration. The two defaults use about 10 GB of memory when both are loaded.
 
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| Ollama is not installed or not reachable | Install it from [ollama.com](https://ollama.com/download), then run `./run.sh` again. The script starts Ollama if it is installed. |
+| A port is already in use | Run `BACKEND_PORT=8010 FRONTEND_PORT=3010 ./run.sh`, or set both in `.env`. |
+| The first race is slow | Ollama is loading the models. Later races start faster. |
+| The computer runs short of memory | Choose smaller models in `.env`. The published results apply only to the default pair. |
+| Your numbers differ from the ones above | Time depends on the machine. Answers can also vary, because each run adds a random ID to the prompt. |
+
+## Project layout
+
+```text
+backend/agentroi/     engine, SQL tools, routing, checks, evaluation, API and CLI
+backend/tests/        backend tests
+frontend/             the web page
+benchmarks/           calibration, reference answers and raw benchmark records
+docs/                 architecture, methodology, benchmark notes, limitations, demo script
+run.sh, run.bat       launchers
+```
+
 ## Tests
 
 ```bash
@@ -125,14 +190,34 @@ cd backend && uv run pytest -m live
 
 ## Prior art
 
-AgentROI is not the first model router or evaluation harness. [RouteLLM](https://github.com/lm-sys/RouteLLM) learns to route single prompts between a strong and a weak model. [Anthropic](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) and [OpenAI](https://developers.openai.com/api/docs/guides/agent-evals) have published guides on evaluating agents. This project works at the level of a whole workflow: it first asks whether a step needs a model at all, gates every model answer on evidence, and scores the result locally.
+AgentROI builds on published ideas and does not claim a new method.
 
-None of these organisations is involved in or endorses this project.
+- [AI Agents That Matter](https://arxiv.org/abs/2407.01502) (Kapoor et al., 2024) argues for reporting agent cost together with accuracy.
+- [FrugalGPT](https://arxiv.org/abs/2305.05176) (Chen et al., 2023) and [RouteLLM](https://arxiv.org/abs/2406.18665) (Ong et al., 2024) lower cost by choosing between models.
+- [Shi et al. (2023)](https://arxiv.org/abs/2302.00093) show that irrelevant text can lower a model's accuracy.
+- [PAL](https://arxiv.org/abs/2211.10435) (Gao et al., 2022) leaves calculation to a program instead of the model.
+- [Anthropic](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) and [OpenAI](https://developers.openai.com/api/docs/guides/agent-evals) have published guides on evaluating agents.
+
+This project works at the level of one whole workflow. It asks first whether a step needs a model at all, checks every model answer against evidence, and scores the result locally. None of these authors or organisations is involved in or endorses it.
 
 ## Limitations
 
 The data is synthetic, the sample is small, and the "stronger" model is an 8B local model. Please read [limitations](docs/limitations.md) before quoting a number.
 
+## What could come next
+
+- Models that differ more in size or price, where choosing between them may matter more.
+- Repeated runs on new cases, to measure how much answers vary.
+- Cases written by someone else, or real logs with private details removed.
+
+None of this is built yet.
+
+## Contributing
+
+Issues and pull requests are welcome. Please run the [tests](#tests) first. If a change affects prompts, checks or routing, develop it on the calibration cases and keep the held-out cases for the final measurement.
+
 ## License
 
-MIT. Dependencies keep their own licenses: FastAPI, Pydantic, DuckDB, Next.js, React and Tailwind CSS are MIT, and Uvicorn and httpx are BSD. The default Qwen3 models are Apache 2.0 and are downloaded separately.
+[MIT](LICENSE) © 2026 Krishna Rode. Dependencies keep their own licenses: FastAPI, Pydantic, DuckDB, Next.js, React and Tailwind CSS are MIT, and Uvicorn and httpx are BSD. The default Qwen3 models are Apache 2.0 and are downloaded separately.
+
+<div align="center"><sub><b>The Sunday Builds</b> · Free AI. Real Problems. Every Sunday.</sub></div>
