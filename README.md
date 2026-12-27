@@ -36,6 +36,8 @@ Over 32 held-out synthetic cases, AgentROI solved 27 and the strong-model-only a
 
 This repository is a working reference example, not a framework. You can run it, change the models, repeat the benchmark and adapt the code. Using it on your own data means changing the SQL checks, the list of causes and the rules.
 
+The full story, with the method and the cases it got wrong, is in the article [I Raced Two AI Agents on the Same Problem. Guess Who Won.](https://medium.com/@rodekrishna/i-raced-two-ai-agents-on-the-same-problem-guess-who-won-aa325311d2f1)
+
 ## Quick start
 
 You need [Ollama](https://ollama.com/download), Node.js 20 or newer, and Python 3.11 or newer or [uv](https://docs.astral.sh/uv/).
