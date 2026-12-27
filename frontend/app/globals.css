@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* Black and white only. State is carried by words, marks and weight, never by colour. */
+@theme {
+  --color-bg: #000;
+  --color-inset: #101010;
+  --color-panel: #000;
+  --color-panel-hover: #1f1f1f;
+  --color-line: #4a4a4a;
+  --color-line-soft: #2a2a2a;
+  --color-ink: #fff;
+  --color-muted: #bdbdbd;
+  --color-faint: #949494;
+  --font-sans: -apple-system, "SF Pro Display", "Helvetica Neue", Inter, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+}
+
+/* The white side: the same components, inverted. */
+.paper {
+  --color-bg: #fff;
+  --color-inset: #f3f3f3;
+  --color-panel: #fff;
+  --color-panel-hover: #e9e9e9;
+  --color-line: #a8a8a8;
+  --color-line-soft: #dcdcdc;
+  --color-ink: #000;
+  --color-muted: #4a4a4a;
+  --color-faint: #6a6a6a;
+  color-scheme: light;
+  background: #fff;
+  color: #000;
+}
+
+html {
+  background: #000;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+@property --seam {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+.hero {
+  transition: --seam 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hero-white {
+  clip-path: polygon(calc(var(--seam) + 5vw) 0, 100% 0, 100% 100%, calc(var(--seam) - 5vw) 100%);
+}
+/* Controls sit on the diagonal, so they carry both colours. */
+.on-seam {
+  border: 2px solid #000;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+/* Both lanes share the same row tracks on wide screens, so equal stages line up. */
+@media (min-width: 1024px) {
+  .lanes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto repeat(5, auto) auto;
+  }
+  .lane {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.appear {
+  animation: appear 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+.blink {
+  animation: blink 0.9s steps(2, jump-none) infinite;
+}
+
+/* Statements rise as they scroll in. Browsers without scroll timelines show them in place. */
+@supports (animation-timeline: view()) {
+  @keyframes rise {
+    from {
+      opacity: 0.1;
+      transform: translateY(70px);
+    }
+  }
+  .rise {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 32%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

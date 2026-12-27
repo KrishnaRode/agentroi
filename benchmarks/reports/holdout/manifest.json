@@ -1,0 +1,108 @@
+{
+  "created_at": "2026-12-27T08:31:38+00:00",
+  "agentroi_version": "0.1.0",
+  "git": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_sha256": "20a5e9da80ba6c97",
+  "hardware": {
+    "os": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.13",
+    "cpu": "Apple M4",
+    "memory_bytes": "25769803776"
+  },
+  "provider": "ollama",
+  "provider_version": "0.24.0",
+  "models": [
+    {
+      "name": "qwen3:8b",
+      "size_bytes": 5225388164,
+      "parameter_size": "8.2B",
+      "quantization": "Q4_K_M",
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "context_length": 40960,
+      "capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ]
+    },
+    {
+      "name": "qwen3:4b-instruct",
+      "size_bytes": 2497293803,
+      "parameter_size": "4.0B",
+      "quantization": "Q4_K_M",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "context_length": 262144,
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    }
+  ],
+  "config": {
+    "small_model": "qwen3:4b-instruct",
+    "strong_model": "qwen3:8b",
+    "quality_threshold": 0.7,
+    "max_model_calls": 6,
+    "deadline_s": 240.0,
+    "token_budget": 40000,
+    "call_timeout_s": 120.0,
+    "num_ctx": 8192,
+    "local_only": true,
+    "hourly_rate_usd": null,
+    "fault": "none"
+  },
+  "prompt_version": "2026-12-27.4",
+  "evaluator_version": "1",
+  "generator_version": "1",
+  "split": "holdout",
+  "seed": 90210,
+  "case_ids": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H14",
+    "H15",
+    "H16",
+    "H17",
+    "H18",
+    "H19",
+    "H20",
+    "H21",
+    "H22",
+    "H23",
+    "H24",
+    "H25",
+    "H26",
+    "H27",
+    "H28",
+    "H29",
+    "H30",
+    "H31",
+    "H32"
+  ],
+  "suite_size": 32,
+  "policies": [
+    "baseline",
+    "optimized",
+    "calibrated",
+    "small_only",
+    "optimized_full_context"
+  ],
+  "repetitions": 1,
+  "execution": "sequential, policy order shuffled per case, prompt cache defeated per call",
+  "calibration_created_at": "2026-12-27T08:31:37+00:00"
+}

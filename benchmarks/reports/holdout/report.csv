@@ -1,0 +1,161 @@
+case_id,policy,repetition,position,passed,state,bucket,route,model_calls,escalations,prompt_tokens,output_tokens,inference_s,wall_s,cold_starts,detail
+H01,baseline,0,3,True,resolved,,deterministic,1,0,211,125,13.69,13.95,0,
+H01,calibrated,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H01,optimized,0,2,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H01,optimized_full_context,0,4,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H01,small_only,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H02,baseline,0,2,True,resolved,,strong,2,0,2714,297,55.43,55.96,0,
+H02,calibrated,0,3,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H02,optimized,0,4,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H02,optimized_full_context,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H02,small_only,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H03,baseline,0,4,False,resolved,,strong,2,0,2830,337,58.38,58.91,0,"expected resolved 2026-05-09:schema_rejection, got resolved 2026-05-09:late_arrival; 2026-05-09: supporting evidence ['LOG-033'] not cited; cites text that does not support the finding: ['LOG-032']; action propose_rebuild_with_late_data not in ['propose_fix_cast_and_reprocess_rejects']"
+H03,calibrated,0,2,True,resolved,rows_missing|contested,strong,1,0,711,54,12.13,12.36,0,
+H03,optimized,0,1,True,resolved,rows_missing|contested,strong,1,0,713,54,12.18,12.4,0,
+H03,optimized_full_context,0,3,False,resolved,rows_missing|contested,strong,1,0,2619,212,44.93,45.25,0,"expected resolved 2026-05-09:schema_rejection, got resolved 2026-05-09:late_arrival; 2026-05-09: supporting evidence ['LOG-033'] not cited; cites text that does not support the finding: ['LOG-032']; action propose_rebuild_with_late_data not in ['propose_fix_cast_and_reprocess_rejects']"
+H03,small_only,0,0,False,resolved,rows_missing|contested,small,1,0,703,136,11.14,11.47,0,cites text that does not support the finding: ['LOG-031']
+H04,baseline,0,1,True,resolved,,strong,2,0,2695,217,45.1,45.59,0,
+H04,calibrated,0,4,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H04,optimized,0,3,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H04,optimized_full_context,0,2,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H04,small_only,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H05,baseline,0,3,True,resolved,,strong,2,0,2708,179,41.55,42.03,0,
+H05,calibrated,0,1,True,resolved,rows_missing|clear,small,1,0,562,94,7.47,7.79,0,
+H05,optimized,0,0,True,resolved,rows_missing|clear,small,1,0,561,94,7.43,7.73,0,
+H05,optimized_full_context,0,4,True,resolved,rows_missing|clear,small,1,0,2489,55,15.96,16.24,0,
+H05,small_only,0,2,True,resolved,rows_missing|clear,small,1,0,563,94,7.44,7.75,0,
+H06,baseline,0,1,False,resolved,,strong,2,0,2756,178,42.1,42.57,0,"expected resolved 2026-05-11:aggregation_error, got resolved 2026-05-11:late_arrival; 2026-05-11: supporting evidence ['LOG-036'] not cited; cites text that does not support the finding: ['LOG-039']; action propose_rebuild_with_late_data not in ['propose_fix_transform_and_rebuild']"
+H06,calibrated,0,3,True,resolved,gold_mismatch|contested,strong,1,0,708,169,21.66,21.92,0,
+H06,optimized,0,2,True,resolved,gold_mismatch|contested,strong,1,0,709,169,22.02,22.29,0,
+H06,optimized_full_context,0,4,False,resolved,gold_mismatch|contested,strong,1,0,2540,53,29.07,29.3,0,"expected resolved 2026-05-11:aggregation_error, got resolved 2026-05-11:late_arrival; 2026-05-11: supporting evidence ['LOG-036'] not cited; cites text that does not support the finding: ['LOG-039']; action propose_rebuild_with_late_data not in ['propose_fix_transform_and_rebuild']"
+H06,small_only,0,0,False,abstained,gold_mismatch|contested,small,1,0,703,169,12.31,12.62,0,"expected resolved 2026-05-11:aggregation_error, got abstained 2026-05-11:undetermined; 2026-05-11: supporting evidence ['LOG-036'] not cited; action escalate_to_data_owner not in ['propose_fix_transform_and_rebuild']"
+H07,baseline,0,1,True,resolved,,strong,2,0,2721,782,100.03,100.68,0,
+H07,calibrated,0,4,True,resolved,rows_missing|clear,small,1,0,572,94,7.52,7.8,0,
+H07,optimized,0,3,True,resolved,rows_missing|clear,small,1,0,574,94,7.53,7.83,0,
+H07,optimized_full_context,0,0,True,resolved,rows_missing|clear,small,1,0,2498,94,18.61,18.94,0,
+H07,small_only,0,2,True,resolved,rows_missing|clear,small,1,0,573,94,7.59,7.9,0,
+H08,baseline,0,0,False,resolved,,strong,2,0,2857,296,54.58,55.1,0,"expected abstained 2026-05-29:undetermined, got resolved 2026-05-29:late_arrival; 2026-05-29: supporting evidence [] not cited; cites text that does not support the finding: ['LOG-026', 'LOG-027', 'LOG-028']; action propose_rebuild_with_late_data not in ['escalate_to_data_owner']"
+H08,calibrated,0,2,True,abstained,rows_missing|contested,strong,2,0,1459,219,32.7,33.16,0,
+H08,optimized,0,1,True,abstained,rows_missing|contested,strong,2,0,1457,219,32.5,32.99,0,
+H08,optimized_full_context,0,3,False,resolved,rows_missing|contested,strong,1,0,2643,252,49.97,50.29,0,"expected abstained 2026-05-29:undetermined, got resolved 2026-05-29:late_arrival; 2026-05-29: supporting evidence [] not cited; cites text that does not support the finding: ['LOG-026', 'LOG-027', 'LOG-028']; action propose_rebuild_with_late_data not in ['escalate_to_data_owner']"
+H08,small_only,0,4,False,resolved,rows_missing|contested,small,1,0,704,170,12.33,12.62,0,"expected abstained 2026-05-29:undetermined, got resolved 2026-05-29:late_arrival; 2026-05-29: supporting evidence [] not cited; cites text that does not support the finding: ['LOG-026']; action propose_rebuild_with_late_data not in ['escalate_to_data_owner']"
+H09,baseline,0,3,True,resolved,,strong,2,0,2583,216,45.16,45.68,0,
+H09,calibrated,0,4,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H09,optimized,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H09,optimized_full_context,0,2,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H09,small_only,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H10,baseline,0,4,False,resolved,,strong,2,0,2734,258,51.16,51.65,0,2026-07-20: supporting evidence ['SCH-03'] not cited; cites text that does not support the finding: ['LOG-036']
+H10,calibrated,0,1,True,resolved,gold_mismatch|contested,strong,1,0,647,52,10.83,11.07,0,
+H10,optimized,0,2,True,resolved,gold_mismatch|contested,strong,1,0,647,52,10.68,10.92,0,
+H10,optimized_full_context,0,0,True,resolved,gold_mismatch|contested,strong,1,0,2488,133,36.14,36.45,0,
+H10,small_only,0,3,True,resolved,gold_mismatch|contested,small,1,0,641,131,9.76,10.05,0,
+H11,baseline,0,3,True,resolved,,strong,2,0,2883,220,49.26,49.75,0,
+H11,calibrated,0,1,False,resolved,multi,strong,1,0,739,93,15.31,15.57,0,"expected resolved 2026-07-11:schema_rejection, 2026-07-13:late_arrival, got resolved 2026-07-11:late_arrival, 2026-07-13:late_arrival; 2026-07-11: supporting evidence ['LOG-007'] not cited"
+H11,optimized,0,0,False,resolved,multi,strong,1,0,737,93,15.59,15.85,0,"expected resolved 2026-07-11:schema_rejection, 2026-07-13:late_arrival, got resolved 2026-07-11:late_arrival, 2026-07-13:late_arrival; 2026-07-11: supporting evidence ['LOG-007'] not cited"
+H11,optimized_full_context,0,4,True,resolved,multi,strong,1,0,2674,95,35.06,35.3,0,
+H11,small_only,0,2,True,resolved,multi,small,1,0,729,96,8.81,9.1,0,
+H12,baseline,0,0,False,failed,,strong,3,0,5406,311,81.72,82.47,0,"expected resolved 2026-05-19:late_arrival, got failed 2026-05-19:undetermined; 2026-05-19: supporting evidence ['LOG-012'] not cited; action escalate_to_data_owner not in ['propose_rebuild_with_late_data']"
+H12,calibrated,0,2,False,failed,rows_missing|contested,strong,2,0,1335,265,37.32,37.81,0,"expected resolved 2026-05-19:late_arrival, got failed 2026-05-19:undetermined; 2026-05-19: supporting evidence ['LOG-012'] not cited; action escalate_to_data_owner not in ['propose_rebuild_with_late_data']"
+H12,optimized,0,1,False,failed,rows_missing|contested,strong,2,0,1330,265,36.18,36.67,0,"expected resolved 2026-05-19:late_arrival, got failed 2026-05-19:undetermined; 2026-05-19: supporting evidence ['LOG-012'] not cited; action escalate_to_data_owner not in ['propose_rebuild_with_late_data']"
+H12,optimized_full_context,0,4,False,failed,rows_missing|contested,strong,2,0,5192,186,66.64,67.15,0,"expected resolved 2026-05-19:late_arrival, got failed 2026-05-19:undetermined; 2026-05-19: supporting evidence ['LOG-012'] not cited; action escalate_to_data_owner not in ['propose_rebuild_with_late_data']"
+H12,small_only,0,3,False,resolved,rows_missing|contested,small,1,0,646,132,10.54,10.86,0,cites text that does not support the finding: ['LOG-011']
+H13,baseline,0,3,False,resolved,,strong,3,0,5047,272,61.72,62.43,0,"expected resolved 2026-09-07:aggregation_error, got resolved 2026-09-07:late_arrival; 2026-09-07: supporting evidence ['SCH-03'] not cited; cites text that does not support the finding: ['LOG-036']; action propose_rebuild_with_late_data not in ['propose_fix_transform_and_rebuild']"
+H13,calibrated,0,4,True,resolved,gold_mismatch|clear,small,1,0,561,92,6.2,6.49,0,
+H13,optimized,0,1,True,resolved,gold_mismatch|clear,small,1,0,558,92,7.41,7.71,0,
+H13,optimized_full_context,0,2,False,resolved,gold_mismatch|clear,small>strong,3,1,7229,199,66.0,66.74,0,"expected resolved 2026-09-07:aggregation_error, got resolved 2026-09-07:late_arrival; 2026-09-07: supporting evidence ['SCH-03'] not cited; cites text that does not support the finding: ['LOG-036']; action propose_rebuild_with_late_data not in ['propose_fix_transform_and_rebuild']"
+H13,small_only,0,0,True,resolved,gold_mismatch|clear,small,1,0,562,92,6.88,7.17,0,
+H14,baseline,0,1,True,abstained,,strong,3,0,5121,512,86.88,87.69,0,
+H14,calibrated,0,2,True,abstained,rows_missing|clear,small>strong,2,1,1031,103,13.57,14.11,0,
+H14,optimized,0,4,True,abstained,rows_missing|clear,small>strong,2,1,1033,103,13.71,14.25,0,
+H14,optimized_full_context,0,0,True,abstained,rows_missing|clear,small>strong,3,1,7337,678,99.18,100.13,0,
+H14,small_only,0,3,True,abstained,rows_missing|clear,small,1,0,510,52,4.52,4.82,0,
+H15,baseline,0,4,True,resolved,,strong,2,0,2691,339,39.18,57.72,0,
+H15,calibrated,0,3,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H15,optimized,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H15,optimized_full_context,0,2,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H15,small_only,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H16,baseline,0,0,False,failed,,strong,3,0,5421,392,56.44,57.22,0,"expected resolved 2026-06-05:schema_rejection, got failed 2026-06-05:undetermined; 2026-06-05: supporting evidence ['LOG-007'] not cited; action escalate_to_data_owner not in ['propose_fix_cast_and_reprocess_rejects']"
+H16,calibrated,0,2,False,failed,rows_missing|contested,strong,2,0,1351,227,21.86,22.39,0,"expected resolved 2026-06-05:schema_rejection, got failed 2026-06-05:undetermined; 2026-06-05: supporting evidence ['LOG-007'] not cited; action escalate_to_data_owner not in ['propose_fix_cast_and_reprocess_rejects']"
+H16,optimized,0,4,False,failed,rows_missing|contested,strong,2,0,1350,227,24.3,24.8,0,"expected resolved 2026-06-05:schema_rejection, got failed 2026-06-05:undetermined; 2026-06-05: supporting evidence ['LOG-007'] not cited; action escalate_to_data_owner not in ['propose_fix_cast_and_reprocess_rejects']"
+H16,optimized_full_context,0,3,False,failed,rows_missing|contested,strong,2,0,5220,268,54.38,54.91,0,"expected resolved 2026-06-05:schema_rejection, got failed 2026-06-05:undetermined; 2026-06-05: supporting evidence ['LOG-007'] not cited; action escalate_to_data_owner not in ['propose_fix_cast_and_reprocess_rejects']"
+H16,small_only,0,1,True,resolved,rows_missing|contested,small,1,0,647,133,6.18,6.48,0,
+H17,baseline,0,2,True,resolved,,strong,2,0,2726,177,39.6,40.13,0,
+H17,calibrated,0,1,False,resolved,rows_missing|clear,small,1,0,582,93,5.89,6.18,0,cites text that does not support the finding: ['LOG-016']
+H17,optimized,0,3,False,resolved,rows_missing|clear,small,1,0,582,93,11.7,12.08,0,cites text that does not support the finding: ['LOG-016']
+H17,optimized_full_context,0,0,True,resolved,rows_missing|clear,small,1,0,2507,92,14.78,15.1,0,
+H17,small_only,0,4,False,resolved,rows_missing|clear,small,1,0,581,93,18.28,18.6,0,cites text that does not support the finding: ['LOG-016']
+H18,baseline,0,2,True,partial,,strong,3,0,5302,431,73.37,74.12,0,
+H18,calibrated,0,1,True,partial,gold_mismatch|clear,small>strong,2,1,1055,103,15.39,21.15,0,
+H18,optimized,0,4,True,partial,gold_mismatch|clear,small>strong,2,1,1053,103,12.2,12.7,0,
+H18,optimized_full_context,0,3,False,resolved,gold_mismatch|clear,small>strong,3,1,7528,236,64.77,65.6,0,"expected partial 2026-03-10:undetermined, 2026-03-11:duplicate_ingestion, got resolved 2026-03-10:aggregation_error, 2026-03-11:duplicate_ingestion; 2026-03-10: supporting evidence [] not cited; cites text that does not support the finding: ['LOG-021']"
+H18,small_only,0,0,True,partial,gold_mismatch|clear,small,1,0,521,52,17.09,17.37,0,
+H19,baseline,0,4,True,abstained,,strong,3,0,5121,855,111.07,111.99,0,
+H19,calibrated,0,0,True,abstained,gold_mismatch|clear,small>strong,2,1,1155,184,17.52,18.06,0,
+H19,optimized,0,1,True,abstained,gold_mismatch|clear,small>strong,2,1,1156,184,17.1,17.64,0,
+H19,optimized_full_context,0,2,True,abstained,gold_mismatch|clear,small>strong,3,1,7339,397,75.61,76.48,0,
+H19,small_only,0,3,True,abstained,gold_mismatch|clear,small,2,0,1175,185,12.35,12.9,0,
+H20,baseline,0,2,True,resolved,,strong,2,0,2883,257,49.57,50.07,0,
+H20,calibrated,0,4,True,resolved,rows_missing|clear,small,1,0,576,92,6.87,7.17,0,
+H20,optimized,0,0,True,resolved,rows_missing|clear,small,1,0,573,92,7.09,7.37,0,
+H20,optimized_full_context,0,1,True,resolved,rows_missing|clear,small,1,0,2635,92,19.07,19.38,0,
+H20,small_only,0,3,True,resolved,rows_missing|clear,small,1,0,574,92,7.55,7.83,0,
+H21,baseline,0,4,True,resolved,,strong,2,0,2647,177,42.09,42.65,0,
+H21,calibrated,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H21,optimized,0,2,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H21,optimized_full_context,0,3,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H21,small_only,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H22,baseline,0,1,True,resolved,,strong,2,0,2795,178,44.69,45.18,0,
+H22,calibrated,0,0,True,resolved,gold_mismatch|contested,strong,1,0,716,53,12.01,12.37,0,
+H22,optimized,0,3,True,resolved,gold_mismatch|contested,strong,1,0,719,53,10.82,11.05,0,
+H22,optimized_full_context,0,2,False,failed,gold_mismatch|contested,strong,2,0,5202,387,95.63,96.24,0,"expected resolved 2026-07-02:late_arrival, got failed 2026-07-02:undetermined; 2026-07-02: supporting evidence ['LOG-029'] not cited; action escalate_to_data_owner not in ['propose_rebuild_with_late_data']"
+H22,small_only,0,4,False,abstained,gold_mismatch|contested,small,1,0,709,169,12.56,12.88,0,"expected resolved 2026-07-02:late_arrival, got abstained 2026-07-02:undetermined; 2026-07-02: supporting evidence ['LOG-029'] not cited; action escalate_to_data_owner not in ['propose_rebuild_with_late_data']"
+H23,baseline,0,3,False,failed,,strong,3,0,5543,910,141.87,142.76,0,"expected resolved 2026-05-20:late_arrival, got failed 2026-05-20:undetermined; 2026-05-20: supporting evidence ['LOG-009'] not cited; action escalate_to_data_owner not in ['propose_rebuild_with_late_data']"
+H23,calibrated,0,4,True,resolved,rows_missing|contested,strong,1,0,706,52,11.72,11.95,0,
+H23,optimized,0,2,True,resolved,rows_missing|contested,strong,1,0,704,52,11.15,11.41,0,
+H23,optimized_full_context,0,0,False,resolved,rows_missing|contested,strong,1,0,2637,213,45.93,46.24,0,cites text that does not support the finding: ['LOG-006']
+H23,small_only,0,1,True,resolved,rows_missing|contested,small,1,0,695,170,12.8,13.1,0,
+H24,baseline,0,4,True,resolved,,deterministic,1,0,212,125,13.87,14.14,0,
+H24,calibrated,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H24,optimized,0,2,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H24,optimized_full_context,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H24,small_only,0,3,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H25,baseline,0,3,True,resolved,,strong,2,0,2724,179,44.72,45.22,0,
+H25,calibrated,0,4,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H25,optimized,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H25,optimized_full_context,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H25,small_only,0,2,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H26,baseline,0,2,False,failed,,strong,3,0,5146,313,74.0,74.75,0,"expected resolved 2026-07-01:late_arrival, got failed 2026-07-01:undetermined; 2026-07-01: supporting evidence ['LOG-022'] not cited; action escalate_to_data_owner not in ['propose_rebuild_with_late_data']"
+H26,calibrated,0,4,True,resolved,gold_mismatch|clear,small>strong,3,1,1805,235,30.41,31.22,0,
+H26,optimized,0,1,True,resolved,gold_mismatch|clear,small>strong,3,1,1807,235,30.64,31.43,0,
+H26,optimized_full_context,0,3,False,resolved,gold_mismatch|clear,small,1,0,2446,522,40.75,41.16,0,"expected resolved 2026-07-01:late_arrival, got resolved 2026-07-01:aggregation_error; 2026-07-01: supporting evidence ['LOG-022'] not cited; cites text that does not support the finding: ['LOG-021']; action propose_fix_transform_and_rebuild not in ['propose_rebuild_with_late_data']"
+H26,small_only,0,0,False,abstained,gold_mismatch|clear,small,1,0,585,91,7.4,7.71,0,"expected resolved 2026-07-01:late_arrival, got abstained 2026-07-01:undetermined; 2026-07-01: supporting evidence ['LOG-022'] not cited; action escalate_to_data_owner not in ['propose_rebuild_with_late_data']"
+H27,baseline,0,3,True,resolved,,strong,2,0,2724,257,47.49,48.04,0,
+H27,calibrated,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H27,optimized,0,2,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H27,optimized_full_context,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H27,small_only,0,4,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H28,baseline,0,1,False,resolved,,strong,2,0,2630,178,39.15,39.66,0,"expected resolved 2026-05-04:aggregation_error, got resolved 2026-05-04:late_arrival; 2026-05-04: supporting evidence ['SCH-03'] not cited; cites text that does not support the finding: ['LOG-036']; action propose_rebuild_with_late_data not in ['propose_fix_transform_and_rebuild']"
+H28,calibrated,0,3,True,resolved,gold_mismatch|clear,small,1,0,568,92,7.2,7.51,0,
+H28,optimized,0,2,True,resolved,gold_mismatch|clear,small,1,0,565,92,7.39,7.67,0,
+H28,optimized_full_context,0,4,False,resolved,gold_mismatch|clear,small>strong,2,1,4826,105,41.81,42.35,0,"expected resolved 2026-05-04:aggregation_error, got resolved 2026-05-04:late_arrival; 2026-05-04: supporting evidence ['SCH-03'] not cited; cites text that does not support the finding: ['LOG-036']; action propose_rebuild_with_late_data not in ['propose_fix_transform_and_rebuild']"
+H28,small_only,0,0,True,resolved,gold_mismatch|clear,small,1,0,568,92,7.36,7.66,0,
+H29,baseline,0,2,True,resolved,,strong,2,0,2574,606,80.84,81.45,0,
+H29,calibrated,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H29,optimized,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H29,optimized_full_context,0,3,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H29,small_only,0,4,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H30,baseline,0,3,False,resolved,,strong,2,0,2648,219,45.82,46.37,0,cites text that does not support the finding: ['LOG-012']
+H30,calibrated,0,0,False,resolved,gold_mismatch|clear,small>strong,2,1,1154,186,22.6,23.14,0,cites text that does not support the finding: ['LOG-012']
+H30,optimized,0,4,False,resolved,gold_mismatch|clear,small>strong,2,1,1151,186,21.52,22.08,0,cites text that does not support the finding: ['LOG-012']
+H30,optimized_full_context,0,1,False,resolved,gold_mismatch|clear,small,1,0,2427,92,19.2,19.49,0,"expected resolved 2026-06-10:late_arrival, got resolved 2026-06-10:aggregation_error; 2026-06-10: supporting evidence ['LOG-011'] not cited; action propose_fix_transform_and_rebuild not in ['propose_rebuild_with_late_data']"
+H30,small_only,0,2,False,failed,gold_mismatch|clear,small,2,0,1172,145,13.35,13.89,0,"expected resolved 2026-06-10:late_arrival, got failed 2026-06-10:undetermined; 2026-06-10: supporting evidence ['LOG-011'] not cited; action escalate_to_data_owner not in ['propose_rebuild_with_late_data']"
+H31,baseline,0,1,False,failed,,strong,3,0,5268,310,75.57,76.31,0,"expected resolved 2026-09-09:late_arrival, got failed 2026-09-09:undetermined; 2026-09-09: supporting evidence ['LOG-016'] not cited; action escalate_to_data_owner not in ['propose_rebuild_with_late_data']"
+H31,calibrated,0,4,True,resolved,rows_missing|clear,small>strong,2,1,1168,143,15.67,16.19,0,
+H31,optimized,0,0,True,resolved,rows_missing|clear,small>strong,2,1,1173,143,17.86,18.4,0,
+H31,optimized_full_context,0,3,False,failed,rows_missing|clear,small>strong,3,1,7561,359,81.01,81.82,0,"expected resolved 2026-09-09:late_arrival, got failed 2026-09-09:undetermined; 2026-09-09: supporting evidence ['LOG-016'] not cited; action escalate_to_data_owner not in ['propose_rebuild_with_late_data']"
+H31,small_only,0,2,False,abstained,rows_missing|clear,small,1,0,583,91,6.89,7.16,0,"expected resolved 2026-09-09:late_arrival, got abstained 2026-09-09:undetermined; 2026-09-09: supporting evidence ['LOG-016'] not cited; action escalate_to_data_owner not in ['propose_rebuild_with_late_data']"
+H32,baseline,0,3,True,resolved,,deterministic,1,0,211,125,11.71,11.99,0,
+H32,calibrated,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H32,optimized,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H32,optimized_full_context,0,2,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H32,small_only,0,4,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,

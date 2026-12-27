@@ -1,0 +1,65 @@
+case_id,policy,repetition,position,passed,state,bucket,route,model_calls,escalations,prompt_tokens,output_tokens,inference_s,wall_s,cold_starts,detail
+H01,optimized,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H01,strong_compact,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H02,optimized,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H02,strong_compact,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H03,optimized,0,0,True,resolved,rows_missing|contested,strong,1,0,713,54,6.44,6.7,0,
+H03,strong_compact,0,1,True,resolved,rows_missing|contested,strong,1,0,714,54,6.52,6.76,0,
+H04,optimized,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H04,strong_compact,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H05,optimized,0,0,True,resolved,rows_missing|clear,small,1,0,561,94,4.33,4.63,0,
+H05,strong_compact,0,1,True,resolved,rows_missing|clear,strong,1,0,570,54,5.73,5.99,0,
+H06,optimized,0,1,True,resolved,gold_mismatch|contested,strong,1,0,709,169,12.74,13.0,0,
+H06,strong_compact,0,0,True,resolved,gold_mismatch|contested,strong,1,0,711,169,12.71,12.99,0,
+H07,optimized,0,1,True,resolved,rows_missing|clear,small,1,0,574,94,4.68,4.97,0,
+H07,strong_compact,0,0,True,resolved,rows_missing|clear,strong,1,0,581,54,6.2,6.49,0,
+H08,optimized,0,1,True,abstained,rows_missing|contested,strong,2,0,1457,219,23.03,23.52,0,
+H08,strong_compact,0,0,True,abstained,rows_missing|contested,strong,2,0,1459,219,21.24,21.75,0,
+H09,optimized,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H09,strong_compact,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H10,optimized,0,0,True,resolved,gold_mismatch|contested,strong,1,0,647,52,7.88,8.17,0,
+H10,strong_compact,0,1,True,resolved,gold_mismatch|contested,strong,1,0,647,52,8.95,9.19,0,
+H11,optimized,0,0,False,resolved,multi,strong,1,0,737,93,13.06,13.31,0,"expected resolved 2026-07-11:schema_rejection, 2026-07-13:late_arrival, got resolved 2026-07-11:late_arrival, 2026-07-13:late_arrival; 2026-07-11: supporting evidence ['LOG-007'] not cited"
+H11,strong_compact,0,1,False,resolved,multi,strong,1,0,740,93,13.76,14.01,0,"expected resolved 2026-07-11:schema_rejection, 2026-07-13:late_arrival, got resolved 2026-07-11:late_arrival, 2026-07-13:late_arrival; 2026-07-11: supporting evidence ['LOG-007'] not cited"
+H12,optimized,0,1,False,failed,rows_missing|contested,strong,2,0,1330,265,33.5,34.02,0,"expected resolved 2026-05-19:late_arrival, got failed 2026-05-19:undetermined; 2026-05-19: supporting evidence ['LOG-012'] not cited; action escalate_to_data_owner not in ['propose_rebuild_with_late_data']"
+H12,strong_compact,0,0,False,failed,rows_missing|contested,strong,2,0,1336,265,34.35,34.89,0,"expected resolved 2026-05-19:late_arrival, got failed 2026-05-19:undetermined; 2026-05-19: supporting evidence ['LOG-012'] not cited; action escalate_to_data_owner not in ['propose_rebuild_with_late_data']"
+H13,optimized,0,1,True,resolved,gold_mismatch|clear,small,1,0,558,92,6.82,7.11,0,
+H13,strong_compact,0,0,False,resolved,gold_mismatch|clear,strong,1,0,567,53,8.86,9.13,0,"expected resolved 2026-09-07:aggregation_error, got resolved 2026-09-07:late_arrival; 2026-09-07: supporting evidence ['SCH-03'] not cited; action propose_rebuild_with_late_data not in ['propose_fix_transform_and_rebuild']"
+H14,optimized,0,0,True,abstained,rows_missing|clear,small>strong,2,1,1033,103,13.25,13.79,0,
+H14,strong_compact,0,1,True,abstained,rows_missing|clear,strong,1,0,520,51,8.32,8.57,0,
+H15,optimized,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H15,strong_compact,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H16,optimized,0,0,False,failed,rows_missing|contested,strong,2,0,1350,227,29.24,29.77,0,"expected resolved 2026-06-05:schema_rejection, got failed 2026-06-05:undetermined; 2026-06-05: supporting evidence ['LOG-007'] not cited; action escalate_to_data_owner not in ['propose_fix_cast_and_reprocess_rejects']"
+H16,strong_compact,0,1,False,failed,rows_missing|contested,strong,2,0,1347,227,29.42,29.93,0,"expected resolved 2026-06-05:schema_rejection, got failed 2026-06-05:undetermined; 2026-06-05: supporting evidence ['LOG-007'] not cited; action escalate_to_data_owner not in ['propose_fix_cast_and_reprocess_rejects']"
+H17,optimized,0,1,False,resolved,rows_missing|clear,small,1,0,582,93,7.17,7.47,0,cites text that does not support the finding: ['LOG-016']
+H17,strong_compact,0,0,True,resolved,rows_missing|clear,strong,1,0,590,52,9.31,9.59,0,
+H18,optimized,0,0,True,partial,gold_mismatch|clear,small>strong,2,1,1053,103,14.26,14.78,0,
+H18,strong_compact,0,1,True,partial,gold_mismatch|clear,strong,1,0,532,51,8.77,9.02,0,
+H19,optimized,0,0,True,abstained,gold_mismatch|clear,small>strong,2,1,1156,184,19.38,19.92,0,
+H19,strong_compact,0,1,True,abstained,gold_mismatch|clear,strong,1,0,584,90,12.62,12.89,0,
+H20,optimized,0,1,True,resolved,rows_missing|clear,small,1,0,573,92,7.37,7.66,0,
+H20,strong_compact,0,0,True,resolved,rows_missing|clear,strong,1,0,583,91,12.58,12.86,0,
+H21,optimized,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H21,strong_compact,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H22,optimized,0,1,True,resolved,gold_mismatch|contested,strong,1,0,719,53,11.05,11.29,0,
+H22,strong_compact,0,0,False,abstained,gold_mismatch|contested,strong,1,0,718,168,20.87,21.17,0,"expected resolved 2026-07-02:late_arrival, got abstained 2026-07-02:undetermined; 2026-07-02: supporting evidence ['LOG-029'] not cited; action escalate_to_data_owner not in ['propose_rebuild_with_late_data']"
+H23,optimized,0,1,True,resolved,rows_missing|contested,strong,1,0,704,52,10.1,10.33,0,
+H23,strong_compact,0,0,True,resolved,rows_missing|contested,strong,1,0,706,52,10.35,10.61,0,
+H24,optimized,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H24,strong_compact,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H25,optimized,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H25,strong_compact,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H26,optimized,0,1,True,resolved,gold_mismatch|clear,small>strong,3,1,1807,235,29.63,30.43,0,
+H26,strong_compact,0,0,True,resolved,gold_mismatch|clear,strong,2,0,1217,144,22.24,22.78,0,
+H27,optimized,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H27,strong_compact,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H28,optimized,0,1,True,resolved,gold_mismatch|clear,small,1,0,565,92,7.1,7.38,0,
+H28,strong_compact,0,0,False,resolved,gold_mismatch|clear,strong,1,0,576,53,9.31,9.58,0,"expected resolved 2026-05-04:aggregation_error, got resolved 2026-05-04:late_arrival; 2026-05-04: supporting evidence ['SCH-03'] not cited; action propose_rebuild_with_late_data not in ['propose_fix_transform_and_rebuild']"
+H29,optimized,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H29,strong_compact,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H30,optimized,0,0,False,resolved,gold_mismatch|clear,small>strong,2,1,1151,186,19.9,20.45,0,cites text that does not support the finding: ['LOG-012']
+H30,strong_compact,0,1,False,resolved,gold_mismatch|clear,strong,1,0,580,94,12.84,13.1,0,cites text that does not support the finding: ['LOG-012']
+H31,optimized,0,1,True,resolved,rows_missing|clear,small>strong,2,1,1173,143,17.51,18.07,0,
+H31,strong_compact,0,0,True,resolved,rows_missing|clear,strong,1,0,588,52,9.94,10.23,0,
+H32,optimized,0,1,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,
+H32,strong_compact,0,0,True,resolved,,deterministic,0,0,0,0,0.0,0.01,0,

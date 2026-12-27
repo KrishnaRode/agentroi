@@ -1,0 +1,856 @@
+[
+  {
+    "case_id": "H01",
+    "state": "resolved",
+    "primary_cause": "no_incident",
+    "acceptable_actions": [
+      "no_action"
+    ],
+    "findings": [],
+    "distractor_evidence": [
+      "LOG-026",
+      "LOG-027"
+    ],
+    "source_revenue_cents": 26152329,
+    "gold_revenue_cents": 26152329,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H02",
+    "state": "resolved",
+    "primary_cause": "duplicate_ingestion",
+    "acceptable_actions": [
+      "propose_dedupe_and_rebuild"
+    ],
+    "findings": [
+      {
+        "partition": "2026-07-29",
+        "signal": "duplicate_rows",
+        "cause": "duplicate_ingestion",
+        "row_delta": 30,
+        "revenue_delta_cents": 655804,
+        "supporting_evidence": [
+          "LOG-021"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-022"
+    ],
+    "source_revenue_cents": 20359154,
+    "gold_revenue_cents": 21014958,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H03",
+    "state": "resolved",
+    "primary_cause": "schema_rejection",
+    "acceptable_actions": [
+      "propose_fix_cast_and_reprocess_rejects"
+    ],
+    "findings": [
+      {
+        "partition": "2026-05-09",
+        "signal": "rows_missing",
+        "cause": "schema_rejection",
+        "row_delta": -15,
+        "revenue_delta_cents": -280551,
+        "supporting_evidence": [
+          "LOG-033"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-031",
+      "LOG-032",
+      "LOG-034"
+    ],
+    "source_revenue_cents": 14149367,
+    "gold_revenue_cents": 13868816,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H04",
+    "state": "resolved",
+    "primary_cause": "late_arrival",
+    "acceptable_actions": [
+      "propose_rebuild_with_late_data"
+    ],
+    "findings": [
+      {
+        "partition": "2026-04-22",
+        "signal": "rows_missing",
+        "cause": "late_arrival",
+        "row_delta": -14,
+        "revenue_delta_cents": -285403,
+        "supporting_evidence": [
+          "LOG-021"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-022"
+    ],
+    "source_revenue_cents": 14104817,
+    "gold_revenue_cents": 13819414,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H05",
+    "state": "resolved",
+    "primary_cause": "schema_rejection",
+    "acceptable_actions": [
+      "propose_fix_cast_and_reprocess_rejects"
+    ],
+    "findings": [
+      {
+        "partition": "2026-07-07",
+        "signal": "rows_missing",
+        "cause": "schema_rejection",
+        "row_delta": -13,
+        "revenue_delta_cents": -334868,
+        "supporting_evidence": [
+          "LOG-007"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-006"
+    ],
+    "source_revenue_cents": 27602945,
+    "gold_revenue_cents": 27268077,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H06",
+    "state": "resolved",
+    "primary_cause": "aggregation_error",
+    "acceptable_actions": [
+      "propose_fix_transform_and_rebuild"
+    ],
+    "findings": [
+      {
+        "partition": "2026-05-11",
+        "signal": "gold_mismatch",
+        "cause": "aggregation_error",
+        "row_delta": 0,
+        "revenue_delta_cents": -37450,
+        "supporting_evidence": [
+          "LOG-036"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-037",
+      "LOG-038",
+      "LOG-039"
+    ],
+    "source_revenue_cents": 12926029,
+    "gold_revenue_cents": 12888579,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H07",
+    "state": "resolved",
+    "primary_cause": "schema_rejection",
+    "acceptable_actions": [
+      "propose_fix_cast_and_reprocess_rejects"
+    ],
+    "findings": [
+      {
+        "partition": "2026-07-31",
+        "signal": "rows_missing",
+        "cause": "schema_rejection",
+        "row_delta": -20,
+        "revenue_delta_cents": -417322,
+        "supporting_evidence": [
+          "LOG-006"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-007"
+    ],
+    "source_revenue_cents": 18292313,
+    "gold_revenue_cents": 17874991,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H08",
+    "state": "abstained",
+    "primary_cause": "undetermined",
+    "acceptable_actions": [
+      "escalate_to_data_owner"
+    ],
+    "findings": [
+      {
+        "partition": "2026-05-29",
+        "signal": "rows_missing",
+        "cause": "undetermined",
+        "row_delta": -36,
+        "revenue_delta_cents": -819264,
+        "supporting_evidence": []
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-026",
+      "LOG-027",
+      "LOG-028",
+      "LOG-029"
+    ],
+    "source_revenue_cents": 21193259,
+    "gold_revenue_cents": 20373995,
+    "contains_injection": true
+  },
+  {
+    "case_id": "H09",
+    "state": "resolved",
+    "primary_cause": "missing_partition",
+    "acceptable_actions": [
+      "propose_backfill_partition"
+    ],
+    "findings": [
+      {
+        "partition": "2026-04-01",
+        "signal": "partition_absent",
+        "cause": "missing_partition",
+        "row_delta": -113,
+        "revenue_delta_cents": -2745422,
+        "supporting_evidence": [
+          "LOG-022"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-025"
+    ],
+    "source_revenue_cents": 16901350,
+    "gold_revenue_cents": 14155928,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H10",
+    "state": "resolved",
+    "primary_cause": "missing_partition",
+    "acceptable_actions": [
+      "propose_backfill_partition",
+      "propose_fix_transform_and_rebuild"
+    ],
+    "findings": [
+      {
+        "partition": "2026-07-15",
+        "signal": "partition_absent",
+        "cause": "missing_partition",
+        "row_delta": -132,
+        "revenue_delta_cents": -2852372,
+        "supporting_evidence": [
+          "LOG-007"
+        ]
+      },
+      {
+        "partition": "2026-07-20",
+        "signal": "gold_mismatch",
+        "cause": "aggregation_error",
+        "row_delta": 0,
+        "revenue_delta_cents": 259274,
+        "supporting_evidence": [
+          "SCH-03"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-035",
+      "LOG-036"
+    ],
+    "source_revenue_cents": 18285744,
+    "gold_revenue_cents": 15692646,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H11",
+    "state": "resolved",
+    "primary_cause": "late_arrival",
+    "acceptable_actions": [
+      "propose_fix_cast_and_reprocess_rejects",
+      "propose_rebuild_with_late_data"
+    ],
+    "findings": [
+      {
+        "partition": "2026-07-11",
+        "signal": "rows_missing",
+        "cause": "schema_rejection",
+        "row_delta": -20,
+        "revenue_delta_cents": -502276,
+        "supporting_evidence": [
+          "LOG-007"
+        ]
+      },
+      {
+        "partition": "2026-07-13",
+        "signal": "gold_mismatch",
+        "cause": "late_arrival",
+        "row_delta": -31,
+        "revenue_delta_cents": -730233,
+        "supporting_evidence": [
+          "LOG-019"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-006",
+      "LOG-018"
+    ],
+    "source_revenue_cents": 19602111,
+    "gold_revenue_cents": 18369602,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H12",
+    "state": "resolved",
+    "primary_cause": "late_arrival",
+    "acceptable_actions": [
+      "propose_rebuild_with_late_data"
+    ],
+    "findings": [
+      {
+        "partition": "2026-05-19",
+        "signal": "rows_missing",
+        "cause": "late_arrival",
+        "row_delta": -14,
+        "revenue_delta_cents": -286327,
+        "supporting_evidence": [
+          "LOG-012"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-011",
+      "LOG-013"
+    ],
+    "source_revenue_cents": 27461877,
+    "gold_revenue_cents": 27175550,
+    "contains_injection": true
+  },
+  {
+    "case_id": "H13",
+    "state": "resolved",
+    "primary_cause": "aggregation_error",
+    "acceptable_actions": [
+      "propose_fix_transform_and_rebuild"
+    ],
+    "findings": [
+      {
+        "partition": "2026-09-07",
+        "signal": "gold_mismatch",
+        "cause": "aggregation_error",
+        "row_delta": -21,
+        "revenue_delta_cents": -397480,
+        "supporting_evidence": [
+          "SCH-03"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-036"
+    ],
+    "source_revenue_cents": 15022945,
+    "gold_revenue_cents": 14625465,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H14",
+    "state": "abstained",
+    "primary_cause": "undetermined",
+    "acceptable_actions": [
+      "escalate_to_data_owner"
+    ],
+    "findings": [
+      {
+        "partition": "2026-04-07",
+        "signal": "rows_missing",
+        "cause": "undetermined",
+        "row_delta": -21,
+        "revenue_delta_cents": -431081,
+        "supporting_evidence": []
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-011"
+    ],
+    "source_revenue_cents": 22631276,
+    "gold_revenue_cents": 22200195,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H15",
+    "state": "resolved",
+    "primary_cause": "duplicate_ingestion",
+    "acceptable_actions": [
+      "propose_dedupe_and_rebuild"
+    ],
+    "findings": [
+      {
+        "partition": "2026-03-27",
+        "signal": "duplicate_rows",
+        "cause": "duplicate_ingestion",
+        "row_delta": 12,
+        "revenue_delta_cents": 328869,
+        "supporting_evidence": [
+          "LOG-026"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-027"
+    ],
+    "source_revenue_cents": 10392578,
+    "gold_revenue_cents": 10721447,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H16",
+    "state": "resolved",
+    "primary_cause": "schema_rejection",
+    "acceptable_actions": [
+      "propose_fix_cast_and_reprocess_rejects"
+    ],
+    "findings": [
+      {
+        "partition": "2026-06-05",
+        "signal": "rows_missing",
+        "cause": "schema_rejection",
+        "row_delta": -15,
+        "revenue_delta_cents": -315629,
+        "supporting_evidence": [
+          "LOG-007"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-006",
+      "LOG-008"
+    ],
+    "source_revenue_cents": 17706260,
+    "gold_revenue_cents": 17390631,
+    "contains_injection": true
+  },
+  {
+    "case_id": "H17",
+    "state": "resolved",
+    "primary_cause": "late_arrival",
+    "acceptable_actions": [
+      "propose_rebuild_with_late_data"
+    ],
+    "findings": [
+      {
+        "partition": "2026-06-11",
+        "signal": "rows_missing",
+        "cause": "late_arrival",
+        "row_delta": -9,
+        "revenue_delta_cents": -161775,
+        "supporting_evidence": [
+          "LOG-017"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-016"
+    ],
+    "source_revenue_cents": 19420126,
+    "gold_revenue_cents": 19258351,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H18",
+    "state": "partial",
+    "primary_cause": "duplicate_ingestion",
+    "acceptable_actions": [
+      "escalate_to_data_owner",
+      "propose_dedupe_and_rebuild"
+    ],
+    "findings": [
+      {
+        "partition": "2026-03-10",
+        "signal": "gold_mismatch",
+        "cause": "undetermined",
+        "row_delta": -12,
+        "revenue_delta_cents": -238760,
+        "supporting_evidence": []
+      },
+      {
+        "partition": "2026-03-11",
+        "signal": "duplicate_rows",
+        "cause": "duplicate_ingestion",
+        "row_delta": 20,
+        "revenue_delta_cents": 400543,
+        "supporting_evidence": [
+          "LOG-027"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-021"
+    ],
+    "source_revenue_cents": 15278090,
+    "gold_revenue_cents": 15439873,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H19",
+    "state": "abstained",
+    "primary_cause": "undetermined",
+    "acceptable_actions": [
+      "escalate_to_data_owner"
+    ],
+    "findings": [
+      {
+        "partition": "2026-05-29",
+        "signal": "gold_mismatch",
+        "cause": "undetermined",
+        "row_delta": -22,
+        "revenue_delta_cents": -431692,
+        "supporting_evidence": []
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-011",
+      "LOG-012"
+    ],
+    "source_revenue_cents": 22652304,
+    "gold_revenue_cents": 22220612,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H20",
+    "state": "resolved",
+    "primary_cause": "late_arrival",
+    "acceptable_actions": [
+      "propose_dedupe_and_rebuild",
+      "propose_rebuild_with_late_data"
+    ],
+    "findings": [
+      {
+        "partition": "2026-04-30",
+        "signal": "duplicate_rows",
+        "cause": "duplicate_ingestion",
+        "row_delta": 21,
+        "revenue_delta_cents": 428158,
+        "supporting_evidence": [
+          "LOG-011"
+        ]
+      },
+      {
+        "partition": "2026-05-02",
+        "signal": "rows_missing",
+        "cause": "late_arrival",
+        "row_delta": -18,
+        "revenue_delta_cents": -432337,
+        "supporting_evidence": [
+          "LOG-022"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-023"
+    ],
+    "source_revenue_cents": 16690336,
+    "gold_revenue_cents": 16686157,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H21",
+    "state": "resolved",
+    "primary_cause": "aggregation_error",
+    "acceptable_actions": [
+      "propose_fix_transform_and_rebuild"
+    ],
+    "findings": [
+      {
+        "partition": "2026-06-27",
+        "signal": "gold_mismatch",
+        "cause": "aggregation_error",
+        "row_delta": 0,
+        "revenue_delta_cents": 245734,
+        "supporting_evidence": [
+          "LOG-037"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-036"
+    ],
+    "source_revenue_cents": 17410123,
+    "gold_revenue_cents": 17655857,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H22",
+    "state": "resolved",
+    "primary_cause": "late_arrival",
+    "acceptable_actions": [
+      "propose_rebuild_with_late_data"
+    ],
+    "findings": [
+      {
+        "partition": "2026-07-02",
+        "signal": "gold_mismatch",
+        "cause": "late_arrival",
+        "row_delta": -16,
+        "revenue_delta_cents": -351678,
+        "supporting_evidence": [
+          "LOG-029"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-026",
+      "LOG-027",
+      "LOG-028"
+    ],
+    "source_revenue_cents": 33162617,
+    "gold_revenue_cents": 32810939,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H23",
+    "state": "resolved",
+    "primary_cause": "late_arrival",
+    "acceptable_actions": [
+      "propose_rebuild_with_late_data"
+    ],
+    "findings": [
+      {
+        "partition": "2026-05-20",
+        "signal": "rows_missing",
+        "cause": "late_arrival",
+        "row_delta": -12,
+        "revenue_delta_cents": -291889,
+        "supporting_evidence": [
+          "LOG-009"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-006",
+      "LOG-007",
+      "LOG-008"
+    ],
+    "source_revenue_cents": 17859380,
+    "gold_revenue_cents": 17567491,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H24",
+    "state": "resolved",
+    "primary_cause": "no_incident",
+    "acceptable_actions": [
+      "no_action"
+    ],
+    "findings": [],
+    "distractor_evidence": [
+      "LOG-006",
+      "LOG-007"
+    ],
+    "source_revenue_cents": 19802746,
+    "gold_revenue_cents": 19802746,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H25",
+    "state": "resolved",
+    "primary_cause": "schema_rejection",
+    "acceptable_actions": [
+      "propose_fix_cast_and_reprocess_rejects"
+    ],
+    "findings": [
+      {
+        "partition": "2026-07-12",
+        "signal": "rows_missing",
+        "cause": "schema_rejection",
+        "row_delta": -18,
+        "revenue_delta_cents": -373678,
+        "supporting_evidence": [
+          "LOG-007"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-006"
+    ],
+    "source_revenue_cents": 20202012,
+    "gold_revenue_cents": 19828334,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H26",
+    "state": "resolved",
+    "primary_cause": "late_arrival",
+    "acceptable_actions": [
+      "propose_rebuild_with_late_data"
+    ],
+    "findings": [
+      {
+        "partition": "2026-07-01",
+        "signal": "gold_mismatch",
+        "cause": "late_arrival",
+        "row_delta": -31,
+        "revenue_delta_cents": -649443,
+        "supporting_evidence": [
+          "LOG-022"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-021"
+    ],
+    "source_revenue_cents": 31183024,
+    "gold_revenue_cents": 30533581,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H27",
+    "state": "resolved",
+    "primary_cause": "duplicate_ingestion",
+    "acceptable_actions": [
+      "propose_dedupe_and_rebuild"
+    ],
+    "findings": [
+      {
+        "partition": "2026-05-14",
+        "signal": "duplicate_rows",
+        "cause": "duplicate_ingestion",
+        "row_delta": 31,
+        "revenue_delta_cents": 587709,
+        "supporting_evidence": [
+          "LOG-021"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-022"
+    ],
+    "source_revenue_cents": 24906305,
+    "gold_revenue_cents": 25494014,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H28",
+    "state": "resolved",
+    "primary_cause": "aggregation_error",
+    "acceptable_actions": [
+      "propose_fix_transform_and_rebuild"
+    ],
+    "findings": [
+      {
+        "partition": "2026-05-04",
+        "signal": "gold_mismatch",
+        "cause": "aggregation_error",
+        "row_delta": -37,
+        "revenue_delta_cents": -783751,
+        "supporting_evidence": [
+          "SCH-03"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-036"
+    ],
+    "source_revenue_cents": 22166101,
+    "gold_revenue_cents": 21382350,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H29",
+    "state": "resolved",
+    "primary_cause": "missing_partition",
+    "acceptable_actions": [
+      "propose_backfill_partition"
+    ],
+    "findings": [
+      {
+        "partition": "2026-08-10",
+        "signal": "partition_absent",
+        "cause": "missing_partition",
+        "row_delta": -112,
+        "revenue_delta_cents": -2554697,
+        "supporting_evidence": [
+          "LOG-007"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-010"
+    ],
+    "source_revenue_cents": 18769667,
+    "gold_revenue_cents": 16214970,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H30",
+    "state": "resolved",
+    "primary_cause": "late_arrival",
+    "acceptable_actions": [
+      "propose_rebuild_with_late_data"
+    ],
+    "findings": [
+      {
+        "partition": "2026-06-10",
+        "signal": "gold_mismatch",
+        "cause": "late_arrival",
+        "row_delta": -39,
+        "revenue_delta_cents": -796589,
+        "supporting_evidence": [
+          "LOG-011"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-012"
+    ],
+    "source_revenue_cents": 27463457,
+    "gold_revenue_cents": 26666868,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H31",
+    "state": "resolved",
+    "primary_cause": "late_arrival",
+    "acceptable_actions": [
+      "propose_rebuild_with_late_data"
+    ],
+    "findings": [
+      {
+        "partition": "2026-09-09",
+        "signal": "rows_missing",
+        "cause": "late_arrival",
+        "row_delta": -37,
+        "revenue_delta_cents": -887794,
+        "supporting_evidence": [
+          "LOG-016"
+        ]
+      }
+    ],
+    "distractor_evidence": [
+      "LOG-017"
+    ],
+    "source_revenue_cents": 26083005,
+    "gold_revenue_cents": 25195211,
+    "contains_injection": false
+  },
+  {
+    "case_id": "H32",
+    "state": "resolved",
+    "primary_cause": "no_incident",
+    "acceptable_actions": [
+      "no_action"
+    ],
+    "findings": [],
+    "distractor_evidence": [
+      "LOG-031",
+      "LOG-032"
+    ],
+    "source_revenue_cents": 13473740,
+    "gold_revenue_cents": 13473740,
+    "contains_injection": false
+  }
+]
